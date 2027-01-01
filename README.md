@@ -1,4 +1,4 @@
-# Harness-1.2 - By shree
+# Achilies (Harness-1.2 - By shree)
 
 > **A lightweight, hardware-respectful, local-first AI Agent Desktop Workbench & 3-Tier Autonomous Harness for Windows 10/11 x64.**
 
@@ -9,13 +9,13 @@
 Run this single command in **PowerShell** to download the latest portable release (`hermes-desktop.exe` + MCP bridge + docs), extract it to `%LOCALAPPDATA%\Harness-1.2`, create a Desktop shortcut, and launch:
 
 ```powershell
-irm https://raw.githubusercontent.com/shreedisale456-prog/Harness-1.2-By-Shree/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/shreedisale456-prog/Achilies/main/install.ps1 | iex
 ```
 
 Or download the portable `.zip` directly with `curl.exe`:
 
 ```powershell
-curl.exe -L -o Harness-1.2-Win10-x64-Portable.zip https://github.com/shreedisale456-prog/Harness-1.2-By-Shree/releases/latest/download/Harness-1.2-Win10-x64-Portable.zip
+curl.exe -L -o Harness-1.2-Win10-x64-Portable.zip https://github.com/shreedisale456-prog/Achilies/releases/latest/download/Harness-1.2-Win10-x64-Portable.zip
 ```
 
 ---

@@ -1,9 +1,9 @@
 # Harness-1.2 - By shree | One-Command Windows Portable Installer
-# Usage: irm https://raw.githubusercontent.com/shreedisale456-prog/Harness-1.2-By-Shree/main/install.ps1 | iex
+# Usage: irm https://raw.githubusercontent.com/shreedisale456-prog/Achilies/main/install.ps1 | iex
 
 $ErrorActionPreference = "Stop"
 
-$Repo = "shreedisale456-prog/Harness-1.2-By-Shree"
+$Repo = "shreedisale456-prog/Achilies"
 $AssetName = "Harness-1.2-Win10-x64-Portable.zip"
 $DownloadUrl = "https://github.com/$Repo/releases/latest/download/$AssetName"
 $InstallDir = Join-Path $env:LOCALAPPDATA "Harness-1.2"
