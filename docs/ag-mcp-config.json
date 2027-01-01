@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "hermes-desktop": {
+      "command": "node",
+      "args": [
+        "G:\\hermes-desktop\\mcp\\hermes_supervisor_mcp.mjs"
+      ]
+    }
+  }
+}

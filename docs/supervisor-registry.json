@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "description": "Project-to-Gemini-Supervisor chat registry for Tier 1 (Gemini Web via Browser MCP) continuity.",
+  "projects": [
+    {
+      "project_id": "hermes-desktop",
+      "chat_url": "https://gemini.google.com/app/4638b04a2c170c2b",
+      "default_tier": "neon",
+      "thinking": "high",
+      "last_phase": "Phase S1",
+      "updated_at": "2026-12-16T07:56:00Z"
+    },
+    {
+      "project_id": "hermes-3d-studio",
+      "chat_url": "https://gemini.google.com/app/4638b04a2c170c2b",
+      "default_tier": "neon",
+      "thinking": "high",
+      "last_phase": "Phase 3D-3",
+      "updated_at": "2026-12-16T22:26:00Z"
+    },
+    {
+      "project_id": "hermes-android-remote",
+      "chat_url": "https://gemini.google.com/app/4638b04a2c170c2b",
+      "default_tier": "neon",
+      "thinking": "high",
+      "last_phase": "Phase M2 (v1.0.0 SHIPPED)",
+      "updated_at": "2026-12-17T05:17:00Z"
+    }
+  ]
+}

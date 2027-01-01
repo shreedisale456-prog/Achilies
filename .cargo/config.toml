@@ -1,0 +1,6 @@
+[build]
+target-dir = "G:/hermes-desktop/.cache/target"
+jobs = 2
+
+[profile.dev]
+debug = 0

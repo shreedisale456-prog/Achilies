@@ -1,0 +1,76 @@
+schema_version: 1
+name: supervisor-manager-worker
+description: Canonical 3-Tier Autonomous Command Chain workflow uniting Gemini Web Supervisor (Tier 1), Antigravity Manager (Tier 2), and Hermes Parallel Free Workers (Tier 3).
+
+tiers:
+  tier_1_supervisor:
+    runtime: gemini-web-browser-mcp
+    routing:
+      complex_architecture_or_audit:
+        model: neon
+        thinking: high
+      simple_check_or_triage:
+        model: hydrogen
+        thinking: high
+    continuity_registry: docs/supervisor-registry.json
+    skill: .agent/skills/gemini-supervisor-bridge/SKILL.md
+
+  tier_2_manager:
+    runtime: antigravity-boost
+    responsibilities:
+      - Plan phases and enforce hardware/cost locks (G: drive only, Free-Only Model Lock, <=3 workers)
+      - Edit core codebase and run build/test verification gates
+      - Dispatch 1-3 concurrent tasks to Tier 3 via hermes_dispatch_workers
+      - Escalate redacted SUPERVISOR AUDIT PACKET to Tier 1
+
+  tier_3_workers:
+    runtime: hermes-desktop-delegate-task
+    mcp_server: mcp/hermes_supervisor_mcp.mjs
+    constraints:
+      max_concurrent_children: 3
+      max_spawn_depth: 1
+      free_models_only: true
+      approved_default_model: nvidia/nemotron-3.5-super-vl:free
+      fallback_models:
+        - "~z-ai/glm-latest:free"
+        - "z-ai/glm-5.3:free"
+        - "nvidia/nemotron-3.5-lightning:free"
+        - "nvidia/nemotron-3-ultra-550b-a55b:free"
+        - "nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free"
+
+steps:
+  - id: preflight
+    actor: tier_2_manager
+    action: hermes_health
+    assert:
+      - bridge_state == "Connected"
+      - runtime_ok == true
+      - free_models_only == true
+      - human_takeover_paused == false
+
+  - id: create_session
+    actor: tier_2_manager
+    action: hermes_create_task_session
+    params:
+      title: "[AG-Sup] Parallel Task"
+      focus_ui: true
+
+  - id: dispatch_parallel
+    actor: tier_2_manager
+    action: hermes_dispatch_workers
+    params:
+      max_tasks: 3
+      return_contract: strict_json
+
+  - id: monitor_and_control
+    actor: tier_2_manager
+    action: hermes_get_workers_state
+    optional_controls:
+      - hermes_control_worker(action="steer")
+      - hermes_control_worker(action="stop")
+
+  - id: verify_and_escalate
+    actor: tier_2_manager
+    actions:
+      - Validate outputs and run local test gates
+      - Submit secret-redacted SUPERVISOR AUDIT PACKET to Tier 1 if milestone audit required

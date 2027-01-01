@@ -1,0 +1,28 @@
+# Build, cache & runtime directories
+node_modules/
+dist/
+.cache/
+.runtime/
+release/
+src-tauri/target/
+
+# Separate sub-repos & raw design dumps
+mobile/
+Hermes-pre-design/
+
+# Secrets & local env
+.env
+.env.*
+*.jks
+*.keystore
+*.pem
+*.key
+*secret*
+*token*
+remote-config.json
+supervisor-bridge.json
+
+# OS / Editor clutter
+.DS_Store
+Thumbs.db
+*.log
